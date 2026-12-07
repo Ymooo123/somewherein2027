@@ -35,3 +35,29 @@ npm start            # http://localhost:3001
 - `/` 首页
 - `/wall` 照片墙
 - `/admin` 管理后台
+
+## 线上部署（Cloudflare Workers）
+
+`worker/` 是线上用的后端，前端仍用 `client/dist` 里的构建产物。照片存 R2，照片记录和点赞存 D1。
+
+```bash
+cd worker
+npm install
+
+npx wrangler login                 # 浏览器授权
+npx wrangler r2 bucket create somewhere27-photos
+npx wrangler d1 create somewhere27 # 把输出的 database_id 填进 wrangler.jsonc
+npx wrangler d1 execute somewhere27 --remote --file=./schema.sql
+npx wrangler secret put ADMIN_PASSWORD
+npx wrangler deploy
+```
+
+本地预览（不消耗线上额度）：
+
+```bash
+cd worker
+npx wrangler d1 execute somewhere27 --local --file=./schema.sql
+npx wrangler dev --var ADMIN_PASSWORD:你的本地密码
+```
+
+`server/` 是早期的 Express 版本，只用于本机开发和留档，线上不跑它。
