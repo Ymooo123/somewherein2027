@@ -1,0 +1,16 @@
+{
+  "name": "somewhere-in-27-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute somewhere27 --local --file=./schema.sql",
+    "db:remote": "wrangler d1 execute somewhere27 --remote --file=./schema.sql",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.42.0"
+  }
+}

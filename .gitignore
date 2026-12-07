@@ -19,3 +19,5 @@ npm-debug.log*
 server/uploads/*
 !server/uploads/.gitkeep
 server/data/photos.json
+# wrangler local state
+worker/.wrangler/
