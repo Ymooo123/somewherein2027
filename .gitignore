@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+*/node_modules/
+
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+
+# logs
+*.log
+npm-debug.log*
+
+# env
+.env
+.env.*
+
+# runtime data (photos are written at runtime, not part of the source)
+server/uploads/*
+!server/uploads/.gitkeep
+server/data/photos.json
